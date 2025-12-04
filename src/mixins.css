@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@define-mixin title {
+  color: white;
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+@define-mixin flex{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+ 
+  margin-bottom: 2rem;
+}
+

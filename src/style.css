@@ -1,0 +1,78 @@
+@import './mixins.css';
+:root {
+  --background-color: #141414;
+}
+
+body {
+  background-color: var(--background-color);
+  margin: 1rem;
+}
+
+header {
+  @mixin flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .header-logo {
+    @mixin flex;
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .header-buttons {
+    @mixin flex;
+    padding: 1rem;
+    gap: 1rem;
+    align-items: center;
+    flex-direction: row;
+
+    & div {
+      @mixin title;
+      border-radius: 10%;
+      padding: 1rem;
+    }
+
+    & div:hover {
+      color: var(--background-color);
+      background-color: white;
+    }
+  }
+}
+.platform-title {
+  @mixin title;
+}
+
+.section-title {
+  @mixin title;
+  font-weight: bold;
+  color: white;
+}
+
+.top {
+  @mixin flex;
+}
+
+.second,
+.first {
+  @mixin flex;
+  gap: 1rem;
+}
+
+.item {
+  flex: 1 1 250px;
+  
+
+  & img {
+    width: 100%;
+    height: auto;
+    transition: flex 0.3s ease, transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+  }
+
+  &:hover img {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.6);
+  }
+}
