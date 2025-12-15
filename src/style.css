@@ -1,6 +1,10 @@
-@import './mixins.css';
+@import "./mixins.css";
 :root {
   --background-color: #141414;
+}
+
+body {
+  margin: 0.5rem;
 }
 
 body {
@@ -26,7 +30,6 @@ header {
     padding: 1rem;
     gap: 1rem;
     align-items: center;
-    flex-direction: row;
 
     & div {
       @mixin title;
@@ -37,6 +40,7 @@ header {
     & div:hover {
       color: var(--background-color);
       background-color: white;
+      cursor: pointer;
     }
   }
 }
@@ -47,11 +51,43 @@ header {
 .section-title {
   @mixin title;
   font-weight: bold;
-  color: white;
 }
 
 .top {
   @mixin flex;
+  width: 100%;
+  justify-content: space-between;
+
+  .top-item:nth-child(1) {
+    order: 5;
+  }
+  .top-item:nth-child(2) {
+    order: 4;
+  }
+  .top-item:nth-child(3) {
+    order: 3;
+  }
+  .top-item:nth-child(4) {
+    order: 2;
+  }
+  .top-item:nth-child(5) {
+    order: 1;
+  }
+}
+
+.top-item {
+  flex: 1 1 0;
+  max-width: 100%;
+
+  & img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+#top-text::before {
+  content: "5";
 }
 
 .second,
@@ -62,17 +98,44 @@ header {
 
 .item {
   flex: 1 1 250px;
-  
+  transition: flex-basis 0.5s ease;
+  min-width: 250px;
 
   & img {
+    display: block;
     width: 100%;
     height: auto;
-    transition: flex 0.3s ease, transform 0.3s ease-in-out,
-    box-shadow 0.3s ease-in-out;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.6);
   }
 
-  &:hover img {
-    transform: scale(1.2);
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.6);
+  &:hover {
+    flex-basis: 300px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 1450px) {
+  .top {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1280px) {
+  .platform-title {
+    display: none;
+  }
+
+  #top-text::before {
+    content: "3";
+  }
+
+  .top-item {
+    flex: 1 1 225px;
+    min-width: 225px;
+  }
+
+  .top-item:nth-child(1),
+  .top-item:nth-child(2) {
+    display: none;
   }
 }
